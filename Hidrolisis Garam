@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hidrolisis Garam Interaktif</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f8ff; text-align: center; }
+    h1 { color: #2c3e50; }
+    .container { display: flex; justify-content: center; gap: 40px; margin-top: 20px; }
+    .column { background: white; padding: 20px; border-radius: 10px; width: 150px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+    button { margin: 5px; padding: 10px; border: none; border-radius: 5px; background: #3498db; color: white; cursor: pointer; }
+    button:hover { background: #2980b9; }
+    #result { margin-top: 20px; font-size: 18px; }
+  </style>
+</head>
+<body>
+  <h1>⚗️ Hidrolisis Garam Interaktif</h1>
+  <p>Pilih kation dan anion, lalu klik konfirmasi!</p>  <div class="container">
+    <div class="column">
+      <h3>Kation</h3>
+      <button onclick="selectCation('Na+')">Na+</button>
+      <button onclick="selectCation('NH4+')">NH4+</button>
+      <button onclick="selectCation('Al3+')">Al3+</button>
+    </div><div class="column">
+  <h3>Anion</h3>
+  <button onclick="selectAnion('Cl-')">Cl-</button>
+  <button onclick="selectAnion('CH3COO-')">CH3COO-</button>
+  <button onclick="selectAnion('CO3^2-')">CO3^2-</button>
+</div>
+
+  </div><button onclick="confirmSalt()">Konfirmasi</button>
+
+  <div id="result"></div>  <script>
+    let cation = '';
+    let anion = '';
+
+    function selectCation(value) {
+      cation = value;
+    }
+
+    function selectAnion(value) {
+      anion = value;
+    }
+
+    function confirmSalt() {
+      let result = '';
+
+      if (cation === 'Na+' && anion === 'Cl-') {
+        result = 'NaCl (garam dapur) → Netral (pH = 7), tidak terhidrolisis';
+      } else if (cation === 'NH4+' && anion === 'Cl-') {
+        result = 'NH4Cl → Asam (pH < 7), terhidrolisis sebagian';
+      } else if (cation === 'Na+' && anion === 'CH3COO-') {
+        result = 'CH3COONa → Basa (pH > 7), terhidrolisis sebagian';
+      } else if (cation === 'Al3+' && anion === 'Cl-') {
+        result = 'AlCl3 → Asam kuat (pH < 7), terhidrolisis';
+      } else if (cation === 'Na+' && anion === 'CO3^2-') {
+        result = 'Na2CO3 → Basa (pH > 7), terhidrolisis';
+      } else {
+        result = 'Kombinasi belum tersedia 😅';
+      }
+
+      document.getElementById('result').innerHTML = result;
+    }
+  </script></body>
+</html>
